@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | InformX</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>InformX</h1>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/static/dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="/" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Analyze News
+                </a>
+                <a href="/static/history.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    History
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Analytics
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer" style="padding: 0 1.5rem;">
+                <a href="/static/settings.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Settings
+                </a>
+                <a href="#" class="nav-item" onclick="logout(); return false;">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content-wrapper">
+            <div class="top-bar">
+                <div>
+                    <h2 style="margin: 0; font-size: 1.5rem;">Settings</h2>
+                    <p style="margin: 0.25rem 0 0; color: var(--text-secondary);">Manage your account and preferences</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; gap: 2rem;">
+                <!-- Profile Settings -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Profile Information
+                    </h3>
+                    
+                    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: white;" id="profileAvatar">U</div>
+                        <div style="flex: 1;">
+                            <button class="btn-secondary">Change Avatar</button>
+                            <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9rem;">JPG, PNG or GIF. Max 2MB.</p>
+                        </div>
+                    </div>
+                    
+                    <form id="profileForm" style="display: grid; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="profileName" class="form-label">Full Name</label>
+                            <input type="text" id="profileName" class="form-input" placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail" class="form-label">Email Address</label>
+                            <input type="email" id="profileEmail" class="form-input" placeholder="you@example.com" disabled style="opacity: 0.6;">
+                            <p style="margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.85rem;">Contact support to change your email</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileBio" class="form-label">Bio (Optional)</label>
+                            <textarea id="profileBio" class="form-textarea" rows="3" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" style="width: fit-content;">Save Changes</button>
+                    </form>
+                </div>
+                
+                <!-- Security Settings -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Security
+                    </h3>
+                    
+                    <form id="passwordForm" style="display: grid; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="currentPassword" class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-input" placeholder="Enter new password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" class="form-input" placeholder="Confirm new password">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" style="width: fit-content;">Update Password</button>
+                    </form>
+                </div>
+                
+                <!-- Preferences -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.4 15C19.1277 15.6171 19.0415 16.3021 19.1537 16.9698C19.2658 17.6374 19.5711 18.2544 20.03 18.74L20.11 18.82C20.4813 19.1906 20.7783 19.6285 20.9858 20.1092C21.1932 20.5899 21.3072 21.1046 21.3072 21.625C21.3072 22.1454 21.1932 22.6601 20.9858 23.1408C20.7783 23.6215 20.4813 24.0594 20.11 24.43C19.7394 24.8013 19.3015 25.0983 18.8208 25.3058C18.3401 25.5132 17.8254 25.6272 17.305 25.6272C16.7846 25.6272 16.2699 25.5132 15.7892 25.3058C15.3085 25.0983 14.8706 24.8013 14.5 24.43L14.42 24.35C13.9344 23.8911 13.3174 23.5858 12.6498 23.4737C11.9821 23.3615 11.2971 23.4477 10.68 23.72C10.0713 23.9853 9.55464 24.4187 9.19239 24.9677C8.83015 25.5167 8.63708 26.1582 8.64 26.81V27C8.64 28.0609 8.21857 29.0783 7.46843 29.8284C6.71828 30.5786 5.70087 31 4.64 31C3.57913 31 2.56172 30.5786 1.81157 29.8284C1.06143 29.0783 0.64 28.0609 0.64 27V26.87C0.634579 26.2024 0.428636 25.5511 0.0496 24.9986C-0.329436 24.4461 -0.778545 24.0159 -1.32 23.76" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Preferences
+                    </h3>
+                    
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem; font-size: 1rem;">Email Notifications</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Receive updates about your analyses</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem; font-size: 1rem;">Auto-save Results</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Automatically save analysis results</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoSave" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem; font-size: 1rem;">Show Explanations</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Display detailed analysis explanations</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="showExplanations" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="defaultModel" class="form-label">Default AI Model</label>
+                            <select id="defaultModel" class="form-select">
+                                <option value="baseline">Baseline Model (Fast)</option>
+                                <option value="transformer">Transformer Model (Advanced)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Danger Zone -->
+                <div class="card" style="border-color: rgba(238, 9, 121, 0.3);">
+                    <h3 style="margin-bottom: 1.5rem; color: #ff6a00; display: flex; align-items: center; gap: 0.75rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.29 3.86L1.82 18C1.64537 18.3024 1.55296 18.6453 1.55199 18.9945C1.55101 19.3437 1.64151 19.6871 1.81445 19.9905C1.98738 20.2939 2.23674 20.5467 2.53771 20.7239C2.83868 20.9011 3.18092 20.9962 3.53 21H20.47C20.8191 20.9962 21.1613 20.9011 21.4623 20.7239C21.7633 20.5467 22.0126 20.2939 22.1856 19.9905C22.3585 19.6871 22.449 19.3437 22.448 18.9945C22.447 18.6453 22.3546 18.3024 22.18 18L13.71 3.86C13.5317 3.56611 13.2807 3.32312 12.9812 3.15448C12.6817 2.98585 12.3437 2.89725 12 2.89725C11.6563 2.89725 11.3183 2.98585 11.0188 3.15448C10.7193 3.32312 10.4683 3.56611 10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 9V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 17H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Danger Zone
+                    </h3>
+                    
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(238, 9, 121, 0.05); border: 1px solid rgba(238, 9, 121, 0.2); border-radius: var(--radius-md);">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem; font-size: 1rem;">Delete All History</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Permanently delete all your analysis history</p>
+                            </div>
+                            <button class="btn-secondary" style="border-color: rgba(238, 9, 121, 0.3); color: #ff6a00;" onclick="if(confirm('Are you sure? This cannot be undone.')) { alert('History deleted'); }">Delete History</button>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(238, 9, 121, 0.05); border: 1px solid rgba(238, 9, 121, 0.2); border-radius: var(--radius-md);">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem; font-size: 1rem;">Delete Account</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Permanently delete your account and all data</p>
+                            </div>
+                            <button class="btn-secondary" style="border-color: rgba(238, 9, 121, 0.3); color: #ff6a00;" onclick="if(confirm('Are you sure? This will permanently delete your account.')) { alert('Account deleted'); logout(); }">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/settings.js"></script>
+</body>
+</html>

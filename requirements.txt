@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic
+scikit-learn
+joblib
+torch
+transformers
+PyPDF2
+nltk
+SQLAlchemy
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+reportlab
+python-dotenv
+requests

@@ -1,0 +1,240 @@
+Project Prototype — Fake News Detection
+1. Executive summary
+A complete prototype plan and a minimal implementation blueprint for a  Fake News Detection  system
+that collects news/social posts, preprocesses the text, trains multiple ML/NLP models (classical and deep
+learning), evaluates them, and exposes results through an API + simple web UI. This document contains:
+goals,  dataset  plan,  detailed  data  pipeline,  feature  engineering,  modeling  strategy,  evaluation  plan,
+architecture, API spec, UI wireframe, implementation steps, sample code snippets, resources, timeline and
+risk mitigation.
+2. Project goals & objectives
+Primary goal:  Build a reliable system to detect whether a news item (headline + body) is real or fake.
+Objectives:  1. Collect and curate labeled dataset (news articles + labels: fake / real). 2. Preprocess and
+analyze text (EDA) to understand signal. 3. Train baseline classical models and stronger neural models
+(LSTM, transformer). Compare performance. 4. Produce explainability outputs (feature importance, SHAP or
+LIME summaries) and confidence scores. 5. Provide a REST API to classify new articles and a lightweight web
+UI for users to submit text and view results. 6. Deploy a prototype (Docker) that can be evaluated and
+iterated.
+3. Project description (inspired from your images)
+The system collects news and social-media posts and uses ML models to classify them as fake  or 
+real.
+It focuses on text-based signals and NLP — includes preprocessing like tokenization, stop-word
+removal, punctuation removal, and optionally metadata features (source, author , time).
+Tools/libraries: Python , pandas, scikit-learn , nltk/spaCy, transformers  (Hugging
+Face), tensorflow /pytorch , flask/fastapi , react or simple HTML+JS for UI.
+4. Dataset strategy
+Candidate public datasets  (to be downloaded and merged): - LIAR dataset (political statements, labels) -
+FakeNewsNet (ground-truth curated) - Kaggle Fake News datasets (several: "Fake and real news" CSV) -
+Additional scraping from trustworthy news APIs (NewsAPI) for positive examples
+Data fields to maintain:  - id, title, text (body), source, author, published_date , label
+(real/fake), url• 
+• 
+• 
+1
+Labeling plan:  - Use public labeled datasets first. - For unlabeled scraped data, perform manual labeling
+(small batch) or weak supervision (heuristics) and later human verification.
+Dataset split:  70% train / 15% validation / 15% test (stratified by label)
+5. Detailed data pipeline
+Ingestion : fetch CSVs/APIs, store raw JSON/CSV in a data/raw/  folder .
+Cleaning : drop duplicates, normalize whitespace, unify title+text  into a single content
+column.
+Preprocessing :
+Lowercase
+Remove URLs, HTML tags, extra whitespace
+Normalize punctuation
+Optionally expand contractions
+Tokenization (spaCy or NLTK)
+Stopword removal (configurable)
+Lemmatization (preferred) or stemming
+Feature extraction :
+Classic: TF-IDF (uni+bi-grams), count vectors, char n-grams
+Metadata features: length of text, sentiment polarity (optional), source reputation score (if available)
+Deep: token ids via pretrained tokenizer (BERT/RoBERTa)
+Storage : processed datasets in data/processed/  and vectorized features saved as pickles or 
+numpy arrays.
+6. Exploratory Data Analysis (EDA) checklist
+Label distribution (class imbalance?)
+Common tokens per label
+Average length (title and body) per label
+Source-wise distribution
+Wordclouds for each label
+Correlation of metadata (e.g., domains) with label
+Preliminary  checks  to  run  immediately:  -  Check  duplicates  by  (title, text)  -  Remove  near-
+duplicates (fuzzy matching)
+7. Modeling strategy
+Baselines:  - Logistic Regression (TF-IDF) - Multinomial Naive Bayes (TF-IDF) - SVM (linear kernel)
+Stronger models:  - Random Forest / XGBoost on TF-IDF + metadata - LSTM/GRU on embeddings (GloVe) for
+sequence modeling - Transformer-based fine-tuning: bert-base-uncased  or roberta-base1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+13. 
+14. 
+15. 
+• 
+• 
+• 
+• 
+• 
+• 
+2
+Ensembling:  average or stacking of top models (LR + BERT) for final predictions.
+Explainability:  feature coefficients for linear models; SHAP for tree models; attention visualizations for
+transformers.
+8. Evaluation metrics & validation
+Primary metric:  F1-score (macro) — handles class imbalance.
+Also report: Accuracy, Precision, Recall, ROC-AUC, PR-AUC, confusion matrix.
+Use stratified k-fold cross validation (k=5) for robust estimates.
+Calibration check: reliability plots and expected calibration error .
+9. Minimal viable prototype (MVP) deliverables
+Data ingestion + preprocessing pipeline (scripts / notebooks)
+Trained baseline models (LR, NB) with saved artifacts
+One neural model (fine-tuned BERT) as a stronger benchmark
+REST API (FastAPI) exposing /predict  endpoint returning {label, score, explanations}
+Simple web UI to paste title+body and show prediction & explanation
+Dockerfile + docker-compose  for local deployment
+10. System architecture (textual)
+[Collector (scrapers, APIs)] --> [Raw storage: JSON/CSV] --> [Preprocessing 
+pipeline] --> [Feature store] --> [Model training & artifacts] --> [Inference 
+service (FastAPI)] --> [Frontend (React/HTML)]
+Optional components:  - Monitoring: logging, model drift detection - Database: Postgres for articles &
+results - Message broker: RabbitMQ or Kafka for real-time ingestion
+11. API specification (MVP)
+POST /predict  Request JSON: 
+{"title":"string" ,"text":"string" ,"source" :"optional string" }
+Response JSON: • 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+3
+{"label":"fake|real" ,"score":0.87,"top_features" :
+[{"feature" :"word_x" ,"value":0.12}],"explanation" :"Most indicative words: 
+xxx"}
+GET /health  — health check GET /metrics  — (optional) model metrics
+12. Simple UI wireframe (text)
+Single page with fields: Title, Article text  + Submit button
+On submit: show Prediction card  with Label, Confidence score , 
+Top positive words , and Reasoning .
+Option to Copy result , Download JSON , and Flag for review .
+13. Sample code snippets
+A. Preprocessing + TF-IDF + Logistic Regression (Python)
+importpandasaspd
+fromsklearn.model_selection importtrain_test_split
+fromsklearn.feature_extraction.text importTfidfVectorizer
+fromsklearn.linear_model importLogisticRegression
+fromsklearn.pipeline importPipeline
+fromsklearn.metrics importclassification_report
+# load
+df=pd.read_csv ('data/processed/merged.csv' )
+X=(df['title'].fillna('')+'. '+df['text'].fillna(''))
+y=df['label'].map({'real':0,'fake':1})
+X_train,X_test,y_train,y_test=train_test_split (X,y,stratify =y,
+test_size =0.15,random_state =42)
+pipe=Pipeline ([
+('tfidf',TfidfVectorizer (ngram_range =(1,2),max_features =20000)),
+('clf',LogisticRegression (max_iter =200))
+])
+pipe.fit(X_train,y_train)
+pred=pipe.predict(X_test)
+print(classification_report (y_test,pred))
+# save model• 
+• 
+• 
+4
+importjoblib
+joblib.dump(pipe,'models/logreg_tfidf.pkl' )
+B. Simple FastAPI inference endpoint
+fromfastapi importFastAPI
+frompydantic importBaseModel
+importjoblib
+app=FastAPI()
+model=joblib.load('models/logreg_tfidf.pkl' )
+classArticle(BaseModel ):
+title:str=''
+text:str=''
+@app.post('/predict' )
+defpredict(article:Article):
+content =(article.titleor'')+'. '+(article.textor'')
+score=model.predict_proba ([content])[0][1]
+label='fake'ifscore>0.5else'real'
+return{'label':label,'score':float(score)}
+C. Hugging Face fine-tuning plan (high-level)
+Use transformers  Trainer API
+Tokenize with bert-base-uncased  (max_length 512)
+Train for 2–4 epochs with learning rate 2e-5, batch size 8–16
+Evaluate on validation set and save best checkpoint
+14. Evaluation & experiments plan (step-by-step)
+Baseline: TF-IDF + Logistic Regression (establish baseline metrics)
+Try Naive Bayes and SVM; perform hyperparameter tuning via grid search
+Train tree-based models on TF-IDF+metadata
+Train LSTM with pretrained embeddings and compare
+Fine-tune BERT; compare with baselines
+Create an ensemble and compare final metrics on hold-out test set
+Produce confusion matrices & error analysis: examine false positives and false negatives to refine
+preprocessing and features• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+5
+15. Deployment plan
+Containerize inference API with Docker
+Serve frontend as static site (React or plain HTML)
+Deploy on a small cloud VM (DigitalOcean/AWS EC2) or Heroku for prototype
+Use Nginx as reverse proxy if deploying on VM
+16. Resources & cost estimate (prototype)
+Developer time: 3–6 weeks (single engineer) including dataset work and BERT fine-tuning
+Compute: GPU for fine-tuning (colab / low-cost GPU VM) — ~ $10–$100 depending on usage
+Storage: small (a few GB) for datasets and models
+17. Risks & mitigations
+Dataset bias : Ensure diverse sources; add checks for overfitting to domain.
+Label noise : manual verification and quality checks.
+Adversarial content : implement continuous re-training and human-in-loop review.
+Legal / ethical : be careful about flagging legitimate content; include disclaimers and human review
+before public actions.
+18. Next steps (concrete)
+Gather and merge public datasets into data/raw/  (Kaggle, FakeNewsNet). Produce 
+merged.csv .
+Implement preprocessing notebook and run EDA.
+Train baseline TF-IDF + LR and produce evaluation report.
+Build FastAPI endpoint around saved model.
+Create simple frontend and dockerize full stack.
+19. Appendix — sample dataset schema (CSV)
+id title text source author published_date label
+1 ... ... bbc.com name 2020-01-01 real
+End of prototype document.• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6

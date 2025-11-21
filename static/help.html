@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center | InformX</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>InformX</h1>
+        </div>
+        <nav class="nav" id="mainNav">
+            <a href="/">Analyze</a>
+            <a href="/static/about.html">About</a>
+            <a href="/static/contact.html">Contact</a>
+            <a href="/static/help.html" class="active">Help</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 1000px; padding: 4rem 2rem;">
+        <!-- Hero Section -->
+        <section style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Help Center
+            </h1>
+            <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Find answers to common questions and learn how to get the most out of InformX
+            </p>
+        </section>
+
+        <!-- Quick Links -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 4rem;">
+            <a href="#getting-started" class="card" style="text-decoration: none; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #667eea; margin-bottom: 1rem;">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3 style="font-size: 1.1rem; margin: 0; color: var(--text-primary);">Getting Started</h3>
+            </a>
+            
+            <a href="#using-newsdeck" class="card" style="text-decoration: none; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #667eea; margin-bottom: 1rem;">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3 style="font-size: 1.1rem; margin: 0; color: var(--text-primary);">Using NewsDeck</h3>
+            </a>
+            
+            <a href="#account" class="card" style="text-decoration: none; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #667eea; margin-bottom: 1rem;">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3 style="font-size: 1.1rem; margin: 0; color: var(--text-primary);">Account & Settings</h3>
+            </a>
+            
+            <a href="#troubleshooting" class="card" style="text-decoration: none; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #667eea; margin-bottom: 1rem;">
+                    <path d="M12 8V12M12 16H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3 style="font-size: 1.1rem; margin: 0; color: var(--text-primary);">Troubleshooting</h3>
+            </a>
+        </div>
+
+        <!-- Getting Started -->
+        <section id="getting-started" class="card" style="margin-bottom: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Getting Started</h2>
+            <div class="faq-section">
+                <details class="faq-item">
+                    <summary>What is NewsDeck?</summary>
+                    <div class="faq-content">
+                        <p>NewsDeck is an AI-powered fake news detection platform that helps you verify the authenticity of news articles. Using advanced machine learning models, we analyze text content to determine whether it's likely to be real or fake news.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I create an account?</summary>
+                    <div class="faq-content">
+                        <p>Creating an account is easy:</p>
+                        <ol>
+                            <li>Click the "Sign Up" button in the navigation</li>
+                            <li>Enter your name, email, and create a password</li>
+                            <li>Click "Create Account"</li>
+                            <li>You'll be automatically logged in and redirected to your dashboard</li>
+                        </ol>
+                        <p>You can also use InformX without an account, but creating one allows you to save your analysis history and customize preferences.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is NewsDeck free to use?</summary>
+                    <div class="faq-content">
+                        <p>Yes! NewsDeck is completely free to use. You can analyze unlimited articles using both our baseline and transformer models at no cost.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Using InformX -->
+        <section id="using-informx" class="card" style="margin-bottom: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Using InformX</h2>
+            <div class="faq-section">
+                <details class="faq-item">
+                    <summary>How do I analyze an article?</summary>
+                    <div class="faq-content">
+                        <p>Analyzing an article is simple:</p>
+                        <ol>
+                            <li>Navigate to the homepage or "Analyze" page</li>
+                            <li>Enter the article title in the "Article Title" field</li>
+                            <li>Paste or type the article text in the "Article Text" area</li>
+                            <li>Select your preferred AI model (Baseline for speed, Transformer for accuracy)</li>
+                            <li>Click the "Analyze Article" button</li>
+                            <li>View your results with confidence scores below the form</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What's the difference between the two AI models?</summary>
+                    <div class="faq-content">
+                        <p><strong>Baseline Model:</strong></p>
+                        <ul>
+                            <li>Fast analysis (typically under 1 second)</li>
+                            <li>Uses TF-IDF and Logistic Regression</li>
+                            <li>Great for quick checks</li>
+                            <li>Accuracy: ~90-92%</li>
+                        </ul>
+                        <p><strong>Transformer Model:</strong></p>
+                        <ul>
+                            <li>More accurate analysis (takes 1-2 seconds)</li>
+                            <li>Uses advanced DistilBERT neural network</li>
+                            <li>Better understanding of context and nuance</li>
+                            <li>Accuracy: ~95-97%</li>
+                        </ul>
+                        <p>We recommend using the Transformer model for important decisions, and the Baseline model when you need quick results.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How should I interpret the confidence score?</summary>
+                    <div class="faq-content">
+                        <p>The confidence score represents how certain our AI model is about its prediction:</p>
+                        <ul>
+                            <li><strong>90-100%:</strong> Very high confidence - the model is very certain</li>
+                            <li><strong>75-89%:</strong> High confidence - the model is fairly certain</li>
+                            <li><strong>60-74%:</strong> Moderate confidence - consider additional verification</li>
+                            <li><strong>Below 60%:</strong> Low confidence - exercise caution and seek other sources</li>
+                        </ul>
+                        <p>Remember: No AI is perfect. Use InformX as one tool among many in your media literacy toolkit.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I view my past analyses?</summary>
+                    <div class="faq-content">
+                        <p>Yes! If you have an account:</p>
+                        <ol>
+                            <li>Log in to your account</li>
+                            <li>Navigate to the "History" page from the sidebar</li>
+                            <li>Use filters to search by date, result type, or model</li>
+                            <li>Click any item to view full details</li>
+                            <li>Export your history as JSON using the Export button</li>
+                        </ol>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Account & Settings -->
+        <section id="account" class="card" style="margin-bottom: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Account & Settings</h2>
+            <div class="faq-section">
+                <details class="faq-item">
+                    <summary>How do I change my profile information?</summary>
+                    <div class="faq-content">
+                        <p>To update your profile:</p>
+                        <ol>
+                            <li>Log in to your account</li>
+                            <li>Click "Settings" in the sidebar</li>
+                            <li>Update your name or bio in the Profile Information section</li>
+                            <li>Click "Save Changes"</li>
+                        </ol>
+                        <p>Note: Email addresses cannot be changed. Contact support if you need to update your email.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I change my password?</summary>
+                    <div class="faq-content">
+                        <p>To change your password:</p>
+                        <ol>
+                            <li>Go to Settings</li>
+                            <li>Scroll to the Security section</li>
+                            <li>Enter your current password</li>
+                            <li>Enter and confirm your new password (minimum 8 characters)</li>
+                            <li>Click "Update Password"</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I customize my preferences?</summary>
+                    <div class="faq-content">
+                        <p>Yes! In the Settings page, you can customize:</p>
+                        <ul>
+                            <li><strong>Email Notifications:</strong> Control whether you receive update emails</li>
+                            <li><strong>Auto-save Results:</strong> Automatically save every analysis to your history</li>
+                            <li><strong>Show Explanations:</strong> Display detailed explanations for predictions</li>
+                            <li><strong>Default AI Model:</strong> Choose which model to use by default</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I delete my account?</summary>
+                    <div class="faq-content">
+                        <p>If you wish to delete your account:</p>
+                        <ol>
+                            <li>Go to Settings</li>
+                            <li>Scroll to the Danger Zone at the bottom</li>
+                            <li>Click "Delete Account"</li>
+                            <li>Confirm your decision</li>
+                        </ol>
+                        <p><strong>Warning:</strong> This action is permanent and cannot be undone. All your data will be deleted.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting" class="card" style="margin-bottom: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Troubleshooting</h2>
+            <div class="faq-section">
+                <details class="faq-item">
+                    <summary>The analysis is taking too long</summary>
+                    <div class="faq-content">
+                        <p>If your analysis is taking longer than expected:</p>
+                        <ul>
+                            <li>Try using the Baseline model instead of Transformer</li>
+                            <li>Check your internet connection</li>
+                            <li>Refresh the page and try again</li>
+                            <li>Ensure your article isn't excessively long (recommended max: 5000 words)</li>
+                        </ul>
+                        <p>If the problem persists, please contact support.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>I'm getting inconsistent results</summary>
+                    <div class="faq-content">
+                        <p>AI models can occasionally produce varying results because:</p>
+                        <ul>
+                            <li>Different models use different algorithms (Baseline vs Transformer)</li>
+                            <li>Very short or ambiguous text is harder to classify</li>
+                            <li>Mixed content (real facts + fake claims) can confuse models</li>
+                        </ul>
+                        <p>Best practices:</p>
+                        <ul>
+                            <li>Use the Transformer model for more reliable results</li>
+                            <li>Check confidence scores - low scores indicate uncertainty</li>
+                            <li>Verify important content through multiple sources</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>I can't log in to my account</summary>
+                    <div class="faq-content">
+                        <p>If you're having trouble logging in:</p>
+                        <ol>
+                            <li>Ensure your email and password are correct (check for typos)</li>
+                            <li>Try using the "Forgot Password" link if needed</li>
+                            <li>Clear your browser cache and cookies</li>
+                            <li>Try a different browser</li>
+                            <li>Disable browser extensions that might interfere</li>
+                        </ol>
+                        <p>Still having issues? Contact support@informx.ai</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>The website isn't displaying correctly</summary>
+                    <div class="faq-content">
+                        <p>If you're experiencing display issues:</p>
+                        <ul>
+                            <li>Make sure you're using an updated browser (Chrome, Firefox, Safari, Edge)</li>
+                            <li>Clear your browser cache</li>
+                            <li>Disable browser extensions temporarily</li>
+                            <li>Try a different device</li>
+                            <li>Check if JavaScript is enabled</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Contact Support -->
+        <section class="card" style="text-align: center; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-color: rgba(102, 126, 234, 0.3);">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Still Need Help?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                Can't find what you're looking for? Our support team is here to help.
+            </p>
+            <a href="/static/contact.html" class="btn-primary" style="text-decoration: none;">Contact Support</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 InformX. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+            <a href="/static/about.html">About</a>
+            <a href="/static/contact.html">Contact</a>
+            <a href="/static/help.html">Help</a>
+        </div>
+    </footer>
+
+    <style>
+        .faq-section {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item[open] {
+            border-color: rgba(102, 126, 234, 0.5);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .faq-item summary {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-content {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .faq-content p {
+            margin: 0 0 1rem;
+        }
+
+        .faq-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-content ul, .faq-content ol {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-content li {
+            margin: 0.5rem 0;
+        }
+
+        .faq-content strong {
+            color: var(--text-primary);
+        }
+    </style>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
